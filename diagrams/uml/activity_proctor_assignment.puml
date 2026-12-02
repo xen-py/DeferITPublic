@@ -1,0 +1,44 @@
+@startuml ActivityProctorAssignment
+skinparam defaultFontSize 9
+skinparam roundcorner 5
+scale 0.75
+
+title Proctor Assignment Process
+
+|Admin|
+start
+:Open Assignment Screen;
+
+|System|
+:Load users + check roles;
+:Load deferral slots;
+:Display proctors + slots;
+
+|Admin|
+if (Auto or Manual?) then (auto)
+  :Tap "Auto-Assign Evenly";
+  |System|
+  while (Unassigned slots?) is (yes)
+    :Find available proctor\nwith fewest assignments;
+    if (Found?) then (yes)
+      :Assign to slot;
+    else (no)
+      :Skip slot;
+    endif
+  endwhile (no)
+else (manual)
+  :Select proctor;
+  :Tap available slot;
+  |System|
+  if (Proctor available?) then (yes)
+    :Assign to slot;
+  else (no)
+    :Show unavailable reason;
+  endif
+endif
+
+|Admin|
+:Review assignments;
+stop
+
+@enduml

@@ -1,0 +1,32 @@
+@startuml NavFacultyProctor
+skinparam defaultFontSize 9
+skinparam roundcorner 5
+scale 0.8
+
+title Navigation Flow - Faculty & Proctor
+
+state "Faculty Screens" as fac {
+  FacultyHome --> MyCourses
+  FacultyHome --> ReviewDeferrals
+  FacultyHome --> UploadExam
+  FacultyHome --> ProctoringHub
+  ProctoringHub --> Availability
+  ProctoringHub --> ActiveSession
+  ProctoringHub --> ReviewDeferrals
+  FacultyHome --> Conversations
+  FacultyHome --> SwitchAccount
+}
+
+state "Proctor Screens" as pro {
+  ProctorHome --> ActiveSession2 : Tap shift
+  ProctorHome --> Availability2
+  ProctorHome --> Conversations2
+  ProctorHome --> SwitchAccount2
+}
+
+note right of ProctoringHub
+  Faculty can also
+  proctor exams
+end note
+
+@enduml

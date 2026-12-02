@@ -1,0 +1,61 @@
+@startuml ActivityDeferral
+skinparam defaultFontSize 9
+skinparam roundcorner 5
+scale 0.7
+
+title Deferral Request Lifecycle
+
+|Student|
+start
+:View enrolled exams;
+:Select exam to defer;
+:Accept pledge;
+:Select deferral slot;
+:Enter reason + details;
+
+if (Attach file?) then (yes)
+  :Upload document;
+endif
+
+:Submit request;
+
+|System|
+:Validate request;
+
+if (Valid?) then (yes)
+  :RequestManager evaluates;
+  if (Auto-approve?) then (yes)
+    :Status = APPROVED;
+    :Add to slot roster;
+  else (no)
+    :Status = PENDING;
+  endif
+else (no)
+  |Student|
+  :Show error;
+  stop
+endif
+
+|Faculty|
+if (Status == PENDING?) then (yes)
+  :Review request;
+  if (Approve?) then (yes)
+    :Status = APPROVED;
+    :Add to roster;
+  else (no)
+    :Status = DENIED;
+    stop
+  endif
+endif
+
+|Admin|
+:Assign proctor to slot;
+
+|Proctor|
+:Open Active Session;
+:Mark students present;
+:Monitor timers;
+:Session complete;
+stop
+
+@enduml

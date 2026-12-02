@@ -1,0 +1,48 @@
+@startuml SequenceLogin
+skinparam defaultFontSize 9
+skinparam roundcorner 5
+scale 0.75
+
+title Authentication Flow
+
+actor User as U
+participant "SignInScreen" as SI
+participant "SignUpInViewModel" as VM
+participant "AuthViewModel" as AVM
+participant "Database" as DB
+participant "Firebase Auth" as FA
+participant "Cloud Functions" as CF
+
+U -> SI : Enter username + password
+SI -> VM : signIn(username, password)
+VM -> DB : findUserRobust(username)
+
+alt User not found
+  VM --> SI : Error message
+else Found
+  DB --> VM : User (with email)
+  VM --> SI : Success
+  SI -> AVM : login(email, password)
+  AVM -> FA : signInWithEmailAndPassword()
+
+  alt Invalid credentials
+    FA --> AVM : Error
+    AVM --> SI : Show error banner
+  else Success
+    FA --> AVM : FirebaseUser
+    AVM -> CF : getUserRole(email)
+    CF --> AVM : role
+
+    alt Student
+      AVM -> SI : navigate("home")
+    else Faculty
+      AVM -> SI : navigate("faculty_home")
+    else Proctor
+      AVM -> SI : navigate("proctor_home")
+    else Admin
+      AVM -> SI : navigate("admin_home")
+    end
+  end
+end
+
+@enduml

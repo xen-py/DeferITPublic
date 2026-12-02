@@ -1,0 +1,108 @@
+@startuml ClassDiagram
+skinparam classAttributeIconSize 0
+skinparam defaultFontSize 9
+skinparam roundcorner 5
+scale 0.75
+
+title DeferIt - Class Diagram
+
+class User {
+  username, email, first, last
+  uuid, phone, universityId
+  examList : ArrayList<Exam>
+  availability : Any
+  deferrals : ArrayList<String>
+  +getName() : String
+  +getExams() : ArrayList<Exam>
+  +addDeferral(d: String)
+}
+
+class Exam {
+  examID, name, date
+  slot : Int
+  roomID, durationMinutes
+  instructorId : String
+  proctorIDList : ArrayList<String>
+  +getName() : String
+  +getInstructorId() : String
+  +getSlotInt() : Int
+}
+
+class DeferralRequest {
+  id, studentId, studentName
+  courseCode, examType, examDate
+  examSlot, reasonCategory
+  additionalDetails
+  status : String
+  facultyId, originalInstructorId
+  +isReviewed() : Boolean
+  +displayStatus() : String
+}
+
+class DeferralSlot {
+  id, date, slotType
+  startTime, endTime
+  roomID, capacity
+  proctorId : String
+  approvedRequestIds : List
+  +isFull() : Boolean
+  +currentEnrolled() : Int
+}
+
+class Room {
+  roomID, capacity, slotAmount
+  examList : ArrayList<Exam>
+  +getExams() : ArrayList<Exam>
+}
+
+class University {
+  universityID, name
+  rooms : ArrayList<Room>
+  adminIds : ArrayList<String>
+  +getRooms() : ArrayList<Room>
+}
+
+class RequestManager <<singleton>> {
+  +evaluateRequest() : EvaluationResult
+  -isCloseToExamDate() : Boolean
+}
+
+class EvaluationResult {
+  status : String
+  message : String
+}
+
+class DeferralViewModel {
+  +loadExams(studentId)
+  +loadDeferralSlots()
+  +submitRequest(studentId)
+  +updateRequestStatus(id, status)
+  +loadPendingRequests(facultyId)
+}
+
+class AuthViewModel {
+  +login(email, password)
+  +register(email, password)
+  +getUserRole(email)
+  +logout()
+}
+
+class Database <<singleton>> {
+  +findUserRobust(id)
+  +submitDeferralRequestSimple()
+  +getDeferralSlotsSimple()
+  +addRequestToSlotRosterSimple()
+  +getUniversitySimple()
+}
+
+University "1" *-- "*" Room
+Room "1" *-- "*" Exam
+User "1" o-- "*" Exam : enrolled
+User "1" -- "*" DeferralRequest : submits
+DeferralSlot "1" -- "*" DeferralRequest
+RequestManager ..> EvaluationResult
+DeferralViewModel --> Database
+DeferralViewModel --> RequestManager
+AuthViewModel --> Database
+
+@enduml

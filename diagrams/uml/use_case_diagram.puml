@@ -1,0 +1,74 @@
+@startuml UseCase
+skinparam defaultFontSize 9
+skinparam roundcorner 5
+left to right direction
+scale 0.8
+
+title DeferIt - Use Case Diagram
+
+actor Student as S
+actor Faculty as F
+actor Proctor as P
+actor Admin as A
+
+rectangle "DeferIt" {
+  usecase "Sign In / Sign Up" as UC1
+  usecase "View Enrolled Exams" as UC2
+  usecase "Submit Deferral" as UC3
+  usecase "Upload Documents" as UC4
+  usecase "View Deferral Status" as UC5
+  usecase "View Profile" as UC6
+  usecase "Send/Receive Messages" as UC7
+  usecase "Review Deferrals" as UC8
+  usecase "Approve/Deny Request" as UC9
+  usecase "Upload Exam File" as UC10
+  usecase "View My Courses" as UC11
+  usecase "Set Availability" as UC12
+  usecase "View Schedule" as UC13
+  usecase "Open Active Session" as UC14
+  usecase "Mark Present / Timers" as UC15
+  usecase "Request Shift Swap" as UC16
+  usecase "View Dashboard" as UC17
+  usecase "Assign Proctors" as UC18
+  usecase "Manage Roles" as UC19
+  usecase "Switch Account" as UC20
+}
+
+S --> UC1
+S --> UC2
+S --> UC3
+S --> UC4
+S --> UC5
+S --> UC6
+S --> UC7
+
+F --> UC1
+F --> UC7
+F --> UC8
+F --> UC9
+F --> UC10
+F --> UC11
+F --> UC12
+
+P --> UC1
+P --> UC7
+P --> UC12
+P --> UC13
+P --> UC14
+P --> UC15
+P --> UC16
+
+A --> UC1
+A --> UC7
+A --> UC17
+A --> UC18
+A --> UC19
+
+S --> UC20
+F --> UC20
+P --> UC20
+A --> UC20
+
+UC3 ..> UC4 : <<extends>>
+
+@enduml

@@ -1,0 +1,55 @@
+@startuml StateDeferral
+skinparam defaultFontSize 9
+skinparam roundcorner 5
+scale 0.8
+
+title Deferral Request State Diagram
+
+[*] --> Submitted : Student submits
+
+state "Evaluation" as eval {
+  Submitted --> CapCheck
+  state CapCheck <<choice>>
+  CapCheck --> Rejected : no capacity
+  CapCheck --> RuleCheck : has capacity
+
+  state RuleCheck <<choice>>
+  RuleCheck --> Pending : previous deferral\nor < 7 days
+  RuleCheck --> ReasonCheck : first time + > 7 days
+
+  state ReasonCheck <<choice>>
+  ReasonCheck --> AutoApproved : Religious
+  ReasonCheck --> Pending : Medical/Emergency/Other
+}
+
+state Pending {
+  Pending : Awaiting faculty review
+}
+
+state AutoApproved {
+  AutoApproved : Added to slot roster
+}
+
+Pending --> Approved : Faculty approves
+Pending --> Denied : Faculty denies
+AutoApproved --> Approved
+
+state Approved {
+  Approved : Student in roster
+  Approved : "Confirmed" badge
+}
+
+state Denied {
+  Denied : Student notified
+  Denied : "Denied" badge
+}
+
+state Rejected {
+  Rejected : No capacity
+}
+
+Approved --> [*]
+Denied --> [*]
+Rejected --> [*]
+
+@enduml

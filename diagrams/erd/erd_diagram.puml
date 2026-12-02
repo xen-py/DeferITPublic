@@ -1,0 +1,119 @@
+@startuml ERD
+skinparam linetype ortho
+skinparam roundcorner 5
+skinparam defaultFontSize 10
+scale 0.8
+
+title Firebase Realtime Database Schema
+
+entity "users" {
+  * key : String
+  --
+  username, email, first, last
+  uuid : String (Auth UID)
+  role : String
+  examList : List<Exam>
+  availability : Map
+  deferrals : List<String>
+}
+
+entity "deferral_requests" {
+  * id : String
+  --
+  studentId, studentName
+  courseCode, examType
+  examDate, examSlot
+  reasonCategory, additionalDetails
+  status : PENDING|APPROVED|DENIED
+  facultyId, originalInstructorId
+  facultyComments, timestamp
+}
+
+entity "deferral_slots" {
+  * id : String
+  --
+  date, slotType (1/2/3)
+  startTime, endTime
+  roomID, capacity
+  proctorId : String
+  approvedRequestIds : List
+  examsToPrint : List
+}
+
+entity "universities" {
+  * name : String
+  --
+  universityID
+  rooms : List<Room>
+  adminIds : List
+}
+
+entity "rooms" {
+  * roomID : String
+  --
+  capacity : Int
+  examList : List<Exam>
+}
+
+entity "exams" {
+  * examID : String
+  --
+  name, date, slot
+  roomID, durationMinutes
+  instructorId : String
+}
+
+entity "exam_uploads" {
+  * id : String
+  --
+  courseCode, fileName
+  fileUrl, durationMinutes
+  specialInstructions
+  uploadedBy, timestamp
+}
+
+entity "messages" {
+  * conversationId
+  --
+  senderId, senderName
+  text, timestamp
+}
+
+entity "conversations" {
+  * userId/otherUserId
+  --
+  lastMessage, lastTimestamp
+  otherUserName, unreadCount
+}
+
+entity "notifications" {
+  * userId/{key}
+  --
+  title, body
+  status : New|Read|Deleted
+}
+
+entity "swap_requests" {
+  * id : String
+  --
+  slotId, requesterId
+  date, status
+  claimedBy
+}
+
+entity "user_id_map" {
+  * hash(username)
+  --
+  value : internal key
+}
+
+users ||--o{ deferral_requests : submits
+users ||--o| deferral_slots : proctors
+exams ||--o{ deferral_requests : deferred
+deferral_slots ||--o{ deferral_requests : contains
+universities ||--|{ rooms : has
+rooms ||--|{ exams : hosts
+users ||--o{ conversations : chats
+deferral_slots ||--o{ swap_requests : swaps
+
+@enduml

@@ -1,0 +1,36 @@
+@startuml NavAuthStudent
+skinparam defaultFontSize 9
+skinparam roundcorner 5
+scale 0.8
+
+title Navigation Flow - Authentication & Student
+
+[*] --> Loading
+Loading --> Login : no session
+Loading --> Home : Student session
+Loading --> FacultyHome : Faculty session
+Loading --> ProctorHome : Proctor session
+Loading --> AdminHome : Admin session
+
+Login --> SignIn
+Login --> SignUp
+SignIn --> SignUp
+SignUp --> SignIn
+SignUp --> EmailVerification
+EmailVerification --> SignIn
+SignIn --> ForgotPassword
+ForgotPassword --> SignIn
+
+state "Student Screens" as stu {
+  Home --> ExamSearch
+  ExamSearch --> ExamForm
+  ExamForm --> TellUsWhy
+  TellUsWhy --> Success
+  Success --> Home
+  Home --> StudentStats
+  Home --> MyDeferrals
+  Home --> Conversations
+  Home --> SwitchAccount
+}
+
+@enduml

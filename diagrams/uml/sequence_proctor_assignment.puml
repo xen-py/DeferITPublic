@@ -1,0 +1,39 @@
+@startuml SequenceProctorAssignment
+skinparam defaultFontSize 9
+skinparam roundcorner 5
+scale 0.75
+
+title Proctor Assignment Flow
+
+actor Admin as A
+participant "AssignmentScreen" as UI
+participant "Cloud Functions" as CF
+participant "Firebase RTDB" as FB
+
+A -> UI : Open assignment screen
+UI -> FB : Read all users
+FB --> UI : Users with availability
+UI -> CF : getUserRole() for each user
+CF --> UI : Filter Proctor/Faculty roles
+UI -> FB : Read deferral_slots
+FB --> UI : All slots
+
+A -> UI : Select proctor chip
+
+alt Manual assign
+  A -> UI : Tap unassigned slot
+  alt Available
+    UI -> FB : Set slot.proctorId
+  else Unavailable
+    UI -> A : Show reason
+  end
+else Auto-assign
+  A -> UI : Tap "Auto-Assign Evenly"
+  UI -> UI : Sort proctors by count
+  loop Each unassigned slot
+    UI -> UI : Find available proctor\nwith fewest assignments
+    UI -> FB : Set slot.proctorId
+  end
+end
+
+@enduml

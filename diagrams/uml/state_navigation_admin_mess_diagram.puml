@@ -1,0 +1,34 @@
+@startuml NavAdminMessaging
+skinparam defaultFontSize 9
+skinparam roundcorner 5
+scale 0.8
+
+title Navigation Flow - Admin & Messaging
+
+state "Admin Screens" as adm {
+  AdminHome --> AssignProctors
+  AdminHome --> ManageRoles
+  AdminHome --> AIAnalytics
+  AdminHome --> AdminDeferrals
+  AdminHome --> Conversations
+  AdminHome --> SwitchAccount
+}
+
+state "Messaging (All Roles)" as msg {
+  Conversations --> Chat
+  Conversations --> Contacts
+  Contacts --> Chat
+}
+
+note right of msg
+  Accessible from all
+  home screens via
+  bottom nav bar
+end note
+
+note right of SwitchAccount
+  Returns to SignIn
+  for re-authentication
+end note
+
+@enduml

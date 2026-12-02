@@ -1,0 +1,52 @@
+@startuml ObjectExample
+skinparam defaultFontSize 9
+skinparam roundcorner 5
+scale 0.8
+
+title Object Diagram - Example Deferral Scenario
+
+object "hoangv4 : User" as student {
+  first = "Vincent"
+  last = "Hoang"
+  uuid = "0QtbKOp..."
+  email = "hoangv4@mymacewan.ca"
+}
+
+object "jgale : User" as instructor {
+  first = "Jaxx"
+  last = "Gale"
+  uuid = "qYte2jg..."
+  role = "Faculty"
+}
+
+object "CMPT395 : Exam" as exam {
+  name = "CMPT 395 - Software Eng"
+  date = "04/15/2026"
+  slot = 1 (Morning)
+  roomID = "5-323"
+  instructorId = "qYte2jg..."
+}
+
+object "req-001 : DeferralRequest" as req {
+  courseCode = "CMPT 395"
+  examDate = "04/16/2026"
+  reasonCategory = "Medical"
+  status = "PENDING"
+  facultyId = "qYte2jg..."
+}
+
+object "slot_apr16_am : DeferralSlot" as slot {
+  date = "04/16/2026"
+  slotType = 1 (Morning)
+  roomID = "5-141"
+  capacity = 50
+  proctorId = "1nBiOJZ..."
+}
+
+student --> req : submits
+req --> exam : defers from
+req --> slot : defers to
+instructor --> exam : teaches
+instructor --> req : reviews
+
+@enduml

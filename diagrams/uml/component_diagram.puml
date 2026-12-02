@@ -1,0 +1,62 @@
+@startuml Component
+skinparam componentStyle rectangle
+skinparam defaultFontSize 9
+skinparam roundcorner 5
+scale 0.8
+
+title DeferIt - Component Diagram
+
+package "Presentation Layer" {
+  component "Student Screens" as student
+  component "Faculty Screens" as faculty
+  component "Proctor Screens" as proctor
+  component "Admin Screens" as admin
+  component "Shared Screens" as shared
+  component "NavGraph" as nav
+}
+
+package "Business Logic Layer" {
+  component "AuthViewModel" as avm
+  component "DeferralViewModel" as dvm
+  component "SignUpInViewModel" as svm
+  component "RequestManager" as rm
+  component "NotifManager" as nm
+}
+
+package "Data Layer" {
+  component "Database" as db
+  component "MessageDatabase" as mdb
+  component "UserID" as uid
+}
+
+cloud "Firebase" {
+  component "Auth" as fa
+  database "Realtime DB" as fdb
+  database "Storage" as fs
+  component "Cloud Functions" as cf
+}
+
+nav --> student
+nav --> faculty
+nav --> proctor
+nav --> admin
+nav --> shared
+
+student --> dvm
+faculty --> dvm
+shared --> svm
+shared --> avm
+admin --> avm
+
+dvm --> db
+dvm --> rm
+avm --> fa
+avm --> cf
+svm --> db
+
+db --> fdb
+db --> fs
+mdb --> fdb
+nm --> fdb
+
+@enduml

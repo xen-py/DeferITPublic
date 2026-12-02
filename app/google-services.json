@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "797997514354",
+    "firebase_url": "https://as395-a7a1a-default-rtdb.firebaseio.com",
+    "project_id": "as395-a7a1a",
+    "storage_bucket": "as395-a7a1a.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:797997514354:android:ac705f04a7b75b5384cceb",
+        "android_client_info": {
+          "package_name": "com.gforce.deferit"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDsIJOyle0lYIsS9HjogqwpTV_jI5hkVF4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

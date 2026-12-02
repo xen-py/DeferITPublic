@@ -1,0 +1,50 @@
+@startuml SequenceDeferral
+skinparam defaultFontSize 9
+skinparam roundcorner 5
+scale 0.75
+
+title Deferral Submission Flow
+
+actor Student as S
+participant "UI Screens" as UI
+participant "DeferralViewModel" as VM
+participant "RequestManager" as RM
+participant "Database" as DB
+participant "Firebase" as FB
+
+S -> UI : Select exam → Pick slot → Enter reason
+UI -> VM : submitRequest(studentId)
+VM -> DB : findUserRobust(studentId)
+DB --> VM : User data
+
+alt Past exam
+  VM --> UI : Error: already passed
+else Same time slot
+  VM --> UI : Error: same date/time
+else Valid
+  VM -> RM : evaluateRequest(request, capacity, hasPrevious)
+
+  alt Religious + >7 days + capacity
+    RM --> VM : APPROVED
+  else Medical/Emergency/Other
+    RM --> VM : PENDING
+  else No capacity
+    RM --> VM : REJECTED
+  end
+
+  opt File attached
+    VM -> FB : Upload to Storage
+    FB --> VM : Download URL
+  end
+
+  VM -> DB : submitDeferralRequestSimple()
+  DB -> FB : Write request
+
+  opt Auto-approved
+    VM -> DB : addRequestToSlotRoster()
+  end
+
+  VM --> UI : Success
+end
+
+@enduml
