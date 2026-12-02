@@ -19,7 +19,7 @@ import java.net.URL
  */
 class AiAnalyticsService {
 
-    private val apiKey = "AIzaSyDgBEjqynwYuF76axtqA6GBI9WjHf2SA6E"
+    private val apiKey = ":/"
     private val primaryModel = "gemini-2.5-flash"
     private val fallbackModel = "gemini-2.0-flash-lite"
 
